@@ -1,0 +1,158 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8cdda, #fbc2eb);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Quicksand', sans-serif;
+    color: #4a2c3a;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin: 20px 20px 30px;
+    text-align: center;
+}
+
+/* ---------- Corazón de cartas ---------- */
+.corazon {
+    display: grid;
+    grid-template-columns: repeat(5, var(--tam));
+    gap: 10px;
+    --tam: clamp(54px, 14vw, 100px);
+}
+
+.celda-vacia {
+    width: var(--tam);
+    height: var(--tam);
+}
+
+.carta {
+    width: var(--tam);
+    height: var(--tam);
+    border: none;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    font-size: calc(var(--tam) * 0.4);
+    color: #e48cb0;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Solapa de sobre */
+.carta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    border-radius: 14px 14px 0 0;
+    background: linear-gradient(to bottom, rgba(228, 140, 176, 0.25), transparent);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.carta:hover {
+    transform: translateY(-5px) rotate(-3deg) scale(1.05);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- Ventana de la carta ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 44, 58, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal.abierto {
+    display: flex;
+}
+
+.modal-carta {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    position: relative;
+    animation: aparecer 0.35s ease;
+}
+
+.modal-carta::before {
+    content: "✿";
+    position: absolute;
+    top: 12px;
+    left: 18px;
+    font-size: 1.8rem;
+    color: #e48cb0;
+}
+
+.modal-foto {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    margin: 10px auto 20px;
+    border-radius: 14px;
+}
+
+.modal-texto {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    white-space: pre-line;
+    margin-top: 10px;
+}
+
+.cerrar {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #e48cb0;
+    cursor: pointer;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ---------- Lluvia de corazones ---------- */
+.lluvia {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.gota {
+    position: absolute;
+    top: -40px;
+    color: #e0457b;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 2.2rem; }
+    .modal-carta { padding: 30px 22px; }
+}

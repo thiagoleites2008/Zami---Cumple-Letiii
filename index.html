@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feliz cumple Letii</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <h1>Feliz cumple Letii 🤍</h1>
+
+    <!-- El corazón de cartas se genera desde script.js -->
+    <div id="corazon" class="corazon"></div>
+
+    <!-- Ventana que se abre al tocar una carta -->
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-carta">
+            <button id="cerrar" class="cerrar" aria-label="Cerrar">&times;</button>
+            <img id="modal-foto" class="modal-foto" alt="" hidden>
+            <div id="modal-texto" class="modal-texto"></div>
+        </div>
+    </div>
+
+    <!-- Contenedor donde caen los corazones -->
+    <div id="lluvia" class="lluvia"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
